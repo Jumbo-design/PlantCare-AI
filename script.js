@@ -544,3 +544,239 @@ if (themeSelect && saveThemeBtn) {
         }, 3000);
     };
 })();
+/* PLANTCARE SENSOR GAUGE CONTROLLER */
+
+window.updateSensorGauge = function(id, valueText, percent, statusText) {
+    const valueElement = document.getElementById(id);
+
+    if (!valueElement) return;
+
+    const gauge = valueElement.closest(".gauge");
+
+    if (!gauge) return;
+
+    const safePercent = Math.max(0, Math.min(100, Number(percent)));
+
+    if (!Number.isFinite(safePercent)) return;
+
+    valueElement.textContent = valueText;
+
+    gauge.style.setProperty(
+        "--gauge-value",
+        `${safePercent}%`
+    );
+
+    let gaugeColor = "#62c995";
+
+    if (safePercent < 30) {
+        gaugeColor = "#e9b65c";
+    } else if (safePercent > 80) {
+        gaugeColor = "#73b9e8";
+    }
+
+    gauge.style.background = `
+        conic-gradient(
+            ${gaugeColor} ${safePercent}%,
+            rgba(120, 160, 140, 0.18) ${safePercent}%
+        )
+    `;
+
+    if (statusText) {
+        const card = valueElement.closest(".sensor-card");
+        const status = card?.querySelector("small");
+
+        if (status) status.textContent = statusText;
+    }
+};
+
+/* PLANTCARE LIVE CLOCK */
+(() => {
+    const clock = document.getElementById("plantClock");
+
+    if (!clock) return;
+
+    function updatePlantClock() {
+        clock.textContent = new Date().toLocaleTimeString("th-TH", {
+            hour12: false
+        });
+    }
+
+    updatePlantClock();
+    setInterval(updatePlantClock, 1000);
+})();
+
+/* PLANTCARE REAL WEATHER SYSTEM */
+(() => {
+    const provinceSelect = document.getElementById("weatherProvince");
+    const cityDisplay = document.getElementById("weatherCity");
+    const tempDisplay = document.getElementById("weatherTemp");
+    const descriptionDisplay = document.getElementById("weatherDescription");
+    const humidityDisplay = document.getElementById("weatherHumidity");
+    const windDisplay = document.getElementById("weatherWind");
+
+    if (!provinceSelect) return;
+
+    const provinces = [
+        ["Bangkok", "กรุงเทพมหานคร"],
+        ["Amnat Charoen", "อำนาจเจริญ"],
+        ["Ang Thong", "อ่างทอง"],
+        ["Bueng Kan", "บึงกาฬ"],
+        ["Buriram", "บุรีรัมย์"],
+        ["Chachoengsao", "ฉะเชิงเทรา"],
+        ["Chai Nat", "ชัยนาท"],
+        ["Chaiyaphum", "ชัยภูมิ"],
+        ["Chanthaburi", "จันทบุรี"],
+        ["Chiang Mai", "เชียงใหม่"],
+        ["Chiang Rai", "เชียงราย"],
+        ["Chon Buri", "ชลบุรี"],
+        ["Chumphon", "ชุมพร"],
+        ["Kalasin", "กาฬสินธุ์"],
+        ["Kamphaeng Phet", "กำแพงเพชร"],
+        ["Kanchanaburi", "กาญจนบุรี"],
+        ["Khon Kaen", "ขอนแก่น"],
+        ["Krabi", "กระบี่"],
+        ["Lampang", "ลำปาง"],
+        ["Lamphun", "ลำพูน"],
+        ["Loei", "เลย"],
+        ["Lop Buri", "ลพบุรี"],
+        ["Mae Hong Son", "แม่ฮ่องสอน"],
+        ["Maha Sarakham", "มหาสารคาม"],
+        ["Mukdahan", "มุกดาหาร"],
+        ["Nakhon Nayok", "นครนายก"],
+        ["Nakhon Pathom", "นครปฐม"],
+        ["Nakhon Phanom", "นครพนม"],
+        ["Nakhon Ratchasima", "นครราชสีมา"],
+        ["Nakhon Sawan", "นครสวรรค์"],
+        ["Nonthaburi", "นนทบุรี"],
+        ["Narathiwat", "นราธิวาส"],
+        ["Nan", "น่าน"],
+        ["Nong Bua Lamphu", "หนองบัวลำภู"],
+        ["Nong Khai", "หนองคาย"],
+        ["Pathum Thani", "ปทุมธานี"],
+        ["Pattani", "ปัตตานี"],
+        ["Phang Nga", "พังงา"],
+        ["Phatthalung", "พัทลุง"],
+        ["Phayao", "พะเยา"],
+        ["Phetchabun", "เพชรบูรณ์"],
+        ["Phetchaburi", "เพชรบุรี"],
+        ["Phichit", "พิจิตร"],
+        ["Phitsanulok", "พิษณุโลก"],
+        ["Phra Nakhon Si Ayutthaya", "พระนครศรีอยุธยา"],
+        ["Phrae", "แพร่"],
+        ["Phuket", "ภูเก็ต"],
+        ["Prachin Buri", "ปราจีนบุรี"],
+        ["Prachuap Khiri Khan", "ประจวบคีรีขันธ์"],
+        ["Ranong", "ระนอง"],
+        ["Ratchaburi", "ราชบุรี"],
+        ["Rayong", "ระยอง"],
+        ["Roi Et", "ร้อยเอ็ด"],
+        ["Sa Kaeo", "สระแก้ว"],
+        ["Sakon Nakhon", "สกลนคร"],
+        ["Samut Prakan", "สมุทรปราการ"],
+        ["Samut Sakhon", "สมุทรสาคร"],
+        ["Samut Songkhram", "สมุทรสงคราม"],
+        ["Saraburi", "สระบุรี"],
+        ["Satun", "สตูล"],
+        ["Sing Buri", "สิงห์บุรี"],
+        ["Sisaket", "ศรีสะเกษ"],
+        ["Songkhla", "สงขลา"],
+        ["Sukhothai", "สุโขทัย"],
+        ["Suphan Buri", "สุพรรณบุรี"],
+        ["Surat Thani", "สุราษฎร์ธานี"],
+        ["Surin", "สุรินทร์"],
+        ["Tak", "ตาก"],
+        ["Trang", "ตรัง"],
+        ["Trat", "ตราด"],
+        ["Ubon Ratchathani", "อุบลราชธานี"],
+        ["Udon Thani", "อุดรธานี"],
+        ["Uthai Thani", "อุทัยธานี"],
+        ["Uttaradit", "อุตรดิตถ์"],
+        ["Yala", "ยะลา"],
+        ["Yasothon", "ยโสธร"]
+    ];
+
+    // เพิ่มรายชื่อจังหวัดลงในช่องเลือก
+    provinces.forEach(([english, thai]) => {
+        const option = document.createElement("option");
+        option.value = english;
+        option.textContent = thai;
+        provinceSelect.appendChild(option);
+    });
+
+    function getWeatherDescription(code) {
+        if (code === 0) return "☀️ ท้องฟ้าแจ่มใส";
+        if ([1, 2].includes(code)) return "🌤️ มีเมฆบางส่วน";
+        if (code === 3) return "☁️ เมฆมาก";
+        if ([45, 48].includes(code)) return "🌫️ มีหมอก";
+        if ([51, 53, 55, 56, 57].includes(code)) return "🌦️ ฝนปรอย";
+        if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return "🌧️ ฝนตก";
+        if ([71, 73, 75, 77, 85, 86].includes(code)) return "❄️ หิมะตก";
+        if ([95, 96, 99].includes(code)) return "⛈️ พายุฝนฟ้าคะนอง";
+        return "🌥️ สภาพอากาศแปรปรวน";
+    }
+
+    async function loadWeather(province) {
+        if (!province) return;
+
+        cityDisplay.textContent = "กำลังค้นหาพิกัด...";
+        tempDisplay.textContent = "--°C";
+        descriptionDisplay.textContent = "กำลังโหลดข้อมูล";
+        humidityDisplay.textContent = "--%";
+        windDisplay.textContent = "-- km/h";
+
+        try {
+            const geoUrl =
+                "https://geocoding-api.open-meteo.com/v1/search?name=" +
+                encodeURIComponent(province) +
+                "&count=1&language=en&format=json";
+
+            const geoResponse = await fetch(geoUrl);
+            if (!geoResponse.ok) throw new Error("ค้นหาพิกัดไม่สำเร็จ");
+
+            const geoData = await geoResponse.json();
+            const place = geoData.results?.[0];
+
+            if (!place) throw new Error("ไม่พบข้อมูลจังหวัด");
+
+            cityDisplay.textContent =
+                "📍 " + provinces.find(p => p[0] === province)[1] +
+                " ประเทศไทย";
+
+            const weatherUrl =
+                "https://api.open-meteo.com/v1/forecast" +
+                `?latitude=${place.latitude}` +
+                `&longitude=${place.longitude}` +
+                "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code" +
+                "&timezone=auto";
+
+            const weatherResponse = await fetch(weatherUrl);
+            if (!weatherResponse.ok) throw new Error("โหลดข้อมูลอากาศไม่สำเร็จ");
+
+            const weatherData = await weatherResponse.json();
+            const current = weatherData.current;
+
+            if (!current) throw new Error("ไม่พบข้อมูลสภาพอากาศ");
+
+            tempDisplay.textContent =
+                Math.round(current.temperature_2m) + "°C";
+
+            humidityDisplay.textContent =
+                current.relative_humidity_2m + "%";
+
+            windDisplay.textContent =
+                current.wind_speed_10m + " km/h";
+
+            descriptionDisplay.textContent =
+                getWeatherDescription(current.weather_code);
+
+        } catch (error) {
+            console.error("Weather Error:", error);
+            cityDisplay.textContent = "ไม่สามารถโหลดข้อมูลจังหวัดนี้ได้";
+            descriptionDisplay.textContent = "กรุณาลองเลือกจังหวัดอีกครั้ง";
+        }
+    }
+
+    provinceSelect.addEventListener("change", () => {
+        loadWeather(provinceSelect.value);
+    });
+})();

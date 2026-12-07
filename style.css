@@ -1710,3 +1710,562 @@ input[type="file"]:focus-visible {
         min-width: 0;
     }
 }
+
+/* ANIMATED SENSOR GAUGES */
+.sensor-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.gauge-card {
+    text-align: center;
+}
+
+.gauge {
+    width: 125px;
+    height: 125px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: conic-gradient(
+        #62c995 var(--gauge-value),
+        rgba(120, 160, 140, 0.18) var(--gauge-value)
+    );
+    display: grid;
+    place-items: center;
+    position: relative;
+    transition: background 1s ease;
+    animation: gaugeAppear 1s ease both;
+}
+
+.gauge-inner {
+    width: 103px;
+    height: 103px;
+    border-radius: 50%;
+    background: #20392d;
+    display: grid;
+    place-items: center;
+}
+
+.gauge .sensor-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #62c995;
+}
+
+@keyframes gaugeAppear {
+    from {
+        opacity: 0;
+        transform: scale(.75) rotate(-25deg);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+@media (max-width: 1100px) {
+    .sensor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .sensor-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* PLANTCARE LIVE STATUS BAR */
+.live-status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 24px 0;
+    padding: 18px 22px;
+    background: #20392d;
+    border: 1px solid #385343;
+    border-radius: 14px;
+    color: #e8f5ec;
+}
+
+.live-status-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.live-pulse {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e9a15c;
+    box-shadow: 0 0 10px rgba(233,161,92,.6);
+    animation: livePulse 1.5s infinite;
+}
+
+.live-status-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.live-status-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.live-status-item strong {
+    font-size: 13px;
+}
+
+.status-offline {
+    color: #ffad70;
+}
+
+#plantClock {
+    color: #62c995;
+    font-variant-numeric: tabular-nums;
+}
+
+@keyframes livePulse {
+    50% {
+        opacity: .4;
+        transform: scale(.8);
+    }
+}
+
+@media(max-width:600px) {
+    .live-status-bar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .live-status-items {
+        width: 100%;
+        gap: 16px;
+    }
+}
+/* PLANTCARE LIVE STATUS INTERACTIVE EFFECTS */
+
+.live-status-bar {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.live-status-bar:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(98, 201, 149, 0.12);
+    border-color: #62c995;
+}
+
+.live-status-item {
+    transition: transform 0.25s ease;
+}
+
+.live-status-item:hover {
+    transform: translateY(-3px);
+}
+
+.live-status-item strong {
+    transition: color 0.25s ease;
+}
+
+.live-status-item:hover strong {
+    color: #8de5b5;
+}
+
+.live-status-bar #plantClock {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+    text-shadow: 0 0 12px rgba(98, 201, 149, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .live-status-bar,
+    .live-status-item,
+    .live-status-item strong {
+        transition: none;
+    }
+}
+/* PLANTCARE GAUGE GLOW EFFECT */
+
+.gauge {
+    filter: drop-shadow(0 0 5px rgba(98, 201, 149, 0.12));
+    transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+.gauge-card:hover .gauge {
+    filter: drop-shadow(0 0 12px rgba(98, 201, 149, 0.4));
+    transform: scale(1.06);
+}
+
+.gauge-inner {
+    transition: background 0.35s ease;
+}
+
+.gauge-card:hover .gauge-inner {
+    background: #294637;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gauge,
+    .gauge-inner {
+        transition: none;
+    }
+}
+/* SENSOR CARD HOVER ANIMATION */
+
+.sensor-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.sensor-card:hover {
+    transform: translateY(-6px);
+    border-color: #62c995;
+    box-shadow: 0 12px 28px rgba(98, 201, 149, 0.16);
+}
+
+.sensor-icon {
+    display: inline-block;
+    transition: transform 0.35s ease;
+}
+
+.sensor-card:hover .sensor-icon {
+    transform: scale(1.2) rotate(-8deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sensor-card,
+    .sensor-icon {
+        transition: none;
+    }
+}
+/* PLANTCARE FLOATING TREE ANIMATION */
+
+.welcome-icon {
+    display: inline-block;
+    transform-origin: center bottom;
+    animation: treeFloat 3s ease-in-out infinite;
+    filter: drop-shadow(0 8px 10px rgba(98, 201, 149, 0.2));
+}
+
+@keyframes treeFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(3deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome-icon {
+        animation: none;
+    }
+}
+
+/* WELCOME BANNER SHIMMER EFFECT */
+.welcome {
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+        110deg,
+        transparent,
+        rgba(255, 255, 255, 0.13),
+        transparent
+    );
+    transform: skewX(-20deg);
+    animation: welcomeShimmer 5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.welcome > * {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes welcomeShimmer {
+    0%, 55% {
+        left: -120%;
+    }
+    100% {
+        left: 160%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .welcome::before {
+        animation: none;
+    }
+}
+
+/* SCATTERED FLOATING LEAVES */
+.welcome .floating-leaves {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.floating-leaves span {
+    position: absolute;
+    display: block;
+    font-size: 21px;
+    opacity: 0.8;
+    animation: leafDrift 6s ease-in-out infinite alternate;
+}
+
+/* กระจายใบไม้รอบต้นไม้ */
+.floating-leaves span:nth-child(1)  { top: 8%; left: 58%; }
+.floating-leaves span:nth-child(2)  { top: 35%; left: 70%; }
+.floating-leaves span:nth-child(3)  { top: 78%; left: 57%; }
+.floating-leaves span:nth-child(4)  { top: 12%; left: 82%; }
+.floating-leaves span:nth-child(5)  { top: 85%; left: 78%; }
+.floating-leaves span:nth-child(6)  { top: 48%; left: 91%; }
+.floating-leaves span:nth-child(7)  { top: 5%; left: 96%; }
+.floating-leaves span:nth-child(8)  { top: 68%; left: 97%; }
+.floating-leaves span:nth-child(9)  { top: 42%; left: 55%; }
+.floating-leaves span:nth-child(10) { top: 92%; left: 65%; }
+.floating-leaves span:nth-child(11) { top: 25%; left: 98%; }
+.floating-leaves span:nth-child(12) { top: 58%; left: 75%; }
+@keyframes leafDrift {
+    0% {
+        transform: translate(0, 0) rotate(-15deg);
+    }
+    50% {
+        transform: translate(12px, -14px) rotate(20deg);
+    }
+    100% {
+        transform: translate(-8px, 12px) rotate(-10deg);
+    }
+}
+/* PLANTCARE WEATHER WIDGET */
+.weather-widget {
+    background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+    border: 1px solid #d5e8d5;
+    border-radius: 20px;
+    padding: 24px;
+    margin: 25px 0;
+    color: #244b32;
+    box-shadow: 0 5px 18px rgba(40, 100, 55, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.weather-widget:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 24px rgba(40, 100, 55, 0.13);
+}
+
+.weather-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.weather-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #64856b;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.weather-header h2 {
+    font-size: 21px;
+    margin: 0;
+    color: #244b32 !important;
+    opacity: 1 !important;
+}
+
+.weather-icon {
+    font-size: 34px;
+}
+
+.weather-content {
+    margin-top: 20px;
+}
+
+.weather-location {
+    font-size: 14px;
+    color: #365b3d !important;
+    opacity: 1 !important;
+}
+
+.weather-main {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 12px 0 20px;
+}
+
+.weather-temperature {
+    font-size: 48px;
+    font-weight: 700;
+    color: #285b3b;
+}
+
+.weather-description {
+    font-size: 15px;
+    color: #64856b;
+}
+
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.weather-details > div {
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 12px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.weather-details strong {
+    font-size: 17px;
+    color: #285b3b;
+}
+
+@media (max-width: 600px) {
+    .weather-widget {
+        padding: 18px;
+    }
+
+    .weather-temperature {
+        font-size: 38px;
+    }
+}
+/* WEATHER WIDGET TEXT CONTRAST FIX */
+.weather-widget {
+    color: #244b32 !important;
+}
+
+.weather-widget .weather-label {
+    color: #52765a !important;
+    opacity: 1 !important;
+}
+
+.weather-widget .weather-header h2 {
+    color: #244b32 !important;
+    opacity: 1 !important;
+}
+
+.weather-widget .weather-location,
+.weather-widget .weather-description {
+    color: #52765a !important;
+    opacity: 1 !important;
+}
+
+.weather-widget .weather-temperature {
+    color: #285b3b !important;
+    opacity: 1 !important;
+}
+
+.weather-widget .weather-details span {
+    color: #52765a !important;
+    opacity: 1 !important;
+}
+
+.weather-widget .weather-details strong {
+    color: #285b3b !important;
+    opacity: 1 !important;
+}
+/* FINAL WEATHER TEXT VISIBILITY FIX */
+.weather-widget .weather-header h2,
+.weather-widget .weather-location,
+.weather-widget .weather-location span,
+.weather-widget .weather-description {
+    color: #244b32 !important;
+    -webkit-text-fill-color: #244b32 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    background: none !important;
+    text-shadow: none !important;
+}
+
+.weather-widget .weather-header h2 {
+    font-weight: 700 !important;
+}
+/* WEATHER WIDGET - MATCH PLANTCARE THEME */
+.weather-widget {
+    background: #1c352b !important;
+    border: 1px solid #365b49 !important;
+    color: #e8f5ec !important;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.15);
+}
+
+.weather-widget .weather-header h2,
+.weather-widget .weather-temperature,
+.weather-widget .weather-details strong {
+    color: #e8f5ec !important;
+}
+
+.weather-widget .weather-label,
+.weather-widget .weather-location,
+.weather-widget .weather-description,
+.weather-widget .weather-details span {
+    color: #b8d6c2 !important;
+}
+
+.weather-widget .weather-details > div {
+    background: #263f34 !important;
+}
+/* WEATHER WIDGET WHITE TEXT */
+.weather-widget,
+.weather-widget h2,
+.weather-widget p,
+.weather-widget span,
+.weather-widget strong {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+}
+
+.weather-widget .weather-details > div {
+    background: #263f34 !important;
+}
+/* WEATHER WIDGET - FORCE VISIBLE WHITE TEXT */
+.weather-widget,
+.weather-widget * {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    text-shadow: none !important;
+}
+
+.weather-widget .weather-details > div {
+    background: #263f34 !important;
+}
+/* FIX WEATHER TEXT - TARGETED */
+.weather-widget .weather-header h2,
+.weather-widget #weatherCity,
+.weather-widget #weatherDescription {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-weight: 700 !important;
+}

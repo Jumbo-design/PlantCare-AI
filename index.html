@@ -51,7 +51,85 @@
         <span>ระบบติดตามสุขภาพต้นไม้ด้วยเทคโนโลยี AI</span>
       </div>
       <div class="welcome-icon">🌳</div>
+      <div class="floating-leaves" aria-hidden="true">
+    <span>🍃</span>
+    <span>🌿</span>
+    <span>🍃</span>
+    <span>🌱</span>
+    <span>🍃</span>
+    <span>🌿</span>
+    <span>🍃</span>
+    <span>🌱</span>
+    <span>🍃</span>
+    <span>🌿</span>
+    <span>🍃</span>
+    <span>🍃</span>
+</div>
     </section>
+<!-- PLANTCARE WEATHER WIDGET -->
+<section class="weather-widget">
+    <div class="weather-header">
+        <div>
+            <p class="weather-label">WEATHER MONITOR</p>
+            <h2>สภาพอากาศ 🌤️</h2>
+        </div>
+        <span class="weather-icon">🌱</span>
+    </div>
+
+    <div class="weather-content">
+        <div class="weather-location">
+            <span>📍</span>
+            <span id="weatherCity">กำลังค้นหาสภาพอากาศ...</span>
+        </div>
+<div class="weather-province-select">
+    <label for="weatherProvince">เลือกจังหวัด:</label>
+    <select id="weatherProvince">
+        <option value="">-- เลือกจังหวัด --</option>
+    </select>
+</div>
+        <div class="weather-main">
+            <span class="weather-temperature" id="weatherTemp">--°C</span>
+            <span class="weather-description" id="weatherDescription">
+                กำลังโหลดข้อมูล
+            </span>
+        </div>
+
+        <div class="weather-details">
+            <div>
+                <span>💧 ความชื้น</span>
+                <strong id="weatherHumidity">--%</strong>
+            </div>
+            <div>
+                <span>💨 ความเร็วลม</span>
+                <strong id="weatherWind">-- km/h</strong>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- PLANTCARE LIVE STATUS -->
+<section class="live-status-bar">
+    <div class="live-status-heading">
+        <span class="live-pulse"></span>
+        <strong>PlantCare System Status</strong>
+    </div>
+
+    <div class="live-status-items">
+        <div class="live-status-item">
+            <span>📡 ESP32</span>
+            <strong class="status-offline">Offline</strong>
+        </div>
+
+        <div class="live-status-item">
+            <span>🧠 AI Service</span>
+            <strong class="status-offline">Not Connected</strong>
+        </div>
+
+        <div class="live-status-item">
+            <span>🕒 Local Time</span>
+            <strong id="plantClock">--:--:--</strong>
+        </div>
+    </div>
+</section>
 
     <h2 class="section-title">ภาพรวมระบบ | Overview</h2>
 
@@ -60,35 +138,56 @@
     ข้อมูลเซนเซอร์ | Sensor Monitoring
   </h2>
 
-  <div class="sensor-grid">
+  
+<div class="sensor-grid">
 
-    <article class="sensor-card">
-      <div class="sensor-icon">💧</div>
-      <h3>Soil Moisture</h3>
-      <p>ความชื้นในดิน</p>
-      <div class="sensor-value" id="moistureValue">-- %</div>
-      <small id="moistureStatus">Waiting for sensor</small>
+    <article class="sensor-card gauge-card">
+        <div class="sensor-icon">💧</div>
+        <h3>Soil Moisture</h3>
+        <p>ความชื้นในดิน</p>
+        <div class="gauge" style="--gauge-value: 0%">
+            <div class="gauge-inner">
+                <div class="sensor-value" id="moistureValue">-- %</div>
+            </div>
+        </div>
+        <small id="moistureStatus">Waiting for sensor</small>
+    </article>
+
+    <article class="sensor-card gauge-card">
+        <div class="sensor-icon">🌡️</div>
+        <h3>Temperature</h3>
+        <p>อุณหภูมิ</p>
+        <div class="gauge" style="--gauge-value: 0%">
+            <div class="gauge-inner">
+                <div class="sensor-value" id="temperatureValue">-- °C</div>
+            </div>
+        </div>
+        <small>Waiting for sensor</small>
+    </article>
+
+    <article class="sensor-card gauge-card">
+        <div class="sensor-icon">☀️</div>
+        <h3>Light Level</h3>
+        <p>ระดับแสง</p>
+        <div class="gauge" style="--gauge-value: 0%">
+            <div class="gauge-inner">
+                <div class="sensor-value" id="lightValue">-- %</div>
+            </div>
+        </div>
+        <small id="lightStatus">Waiting for sensor</small>
     </article>
 
     <article class="sensor-card">
-      <div class="sensor-icon">🌡️</div>
-      <h3>Temperature</h3>
-      <p>อุณหภูมิ</p>
-      <div class="sensor-value" id="temperatureValue">-- °C</div>
-      <small>Waiting for sensor</small>
+        <div class="sensor-icon">📡</div>
+        <h3>Connection</h3>
+        <p>สถานะการเชื่อมต่อ</p>
+        <div class="sensor-value offline" id="sensorConnection">
+            Offline
+        </div>
+        <small>ESP32 not connected</small>
     </article>
 
-    <article class="sensor-card">
-      <div class="sensor-icon">📡</div>
-      <h3>Connection</h3>
-      <p>สถานะการเชื่อมต่อ</p>
-      <div class="sensor-value offline" id="sensorConnection">
-        Offline
-      </div>
-      <small>ESP32 not connected</small>
-    </article>
-
-  </div>
+</div>
 </section>
 
     <section class="content-grid">
