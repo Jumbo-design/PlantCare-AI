@@ -715,7 +715,7 @@ window.updateSensorGauge = function(id, valueText, percent, statusText) {
         return "🌥️ สภาพอากาศแปรปรวน";
     }
 
-    async function loadWeather(province) {
+    async function loadWeather(province, district = "") {
         if (!province) return;
 
         cityDisplay.textContent = "กำลังค้นหาพิกัด...";
@@ -727,7 +727,9 @@ window.updateSensorGauge = function(id, valueText, percent, statusText) {
         try {
             const geoUrl =
                 "https://geocoding-api.open-meteo.com/v1/search?name=" +
-                encodeURIComponent(province) +
+                encodeURIComponent(
+    district ? `${district}, ${province}` : province
+) 
                 "&count=1&language=en&format=json";
 
             const geoResponse = await fetch(geoUrl);
@@ -776,7 +778,100 @@ window.updateSensorGauge = function(id, valueText, percent, statusText) {
         }
     }
 
-    provinceSelect.addEventListener("change", () => {
-        loadWeather(provinceSelect.value);
-    });
+// ===== DISTRICT WEATHER SYSTEM =====
+
+const districtSelect = document.getElementById("weatherDistrict");
+const geoApi = "https://geothai.fasu.dev/api/v1";
+
+// เมื่อเลือกจังหวัด ให้โหลดรายชื่ออำเภอ
+provinceSelect.addEventListener("change", async () => {
+    const selectedProvince = provinceSelect.value;
+
+    districtSelect.innerHTML =
+        '<option value="">-- กำลังโหลดอำเภอ --</option>';
+
+    districtSelect.disabled = true;
+
+    if (!selectedProvince) {
+        districtSelect.innerHTML =
+            '<option value="">-- เลือกอำเภอ --</option>';
+        return;
+    }
+
+    try {
+        const provinceResponse = await fetch(
+            `${geoApi}/provinces.json`
+        );
+
+        if (!provinceResponse.ok) {
+            throw new Error("โหลดข้อมูลจังหวัดไม่สำเร็จ");
+        }
+
+        const provincePayload = await provinceResponse.json();
+
+        const provinceThai = provinces.find(
+            p => p[0] === selectedProvince
+        )?.[1];
+
+        const provinceData = provincePayload.data.find(
+            p =>
+                p.name_en === selectedProvince ||
+                p.name_th === provinceThai
+        );
+
+        if (!provinceData) {
+            throw new Error("ไม่พบข้อมูลจังหวัด");
+        }
+
+        const districtResponse = await fetch(
+            `${geoApi}/provinces/${provinceData.code}/districts.json`
+        );
+
+        if (!districtResponse.ok) {
+            throw new Error("โหลดข้อมูลอำเภอไม่สำเร็จ");
+        }
+
+        const districtPayload = await districtResponse.json();
+
+        districtSelect.innerHTML =
+            '<option value="">-- เลือกอำเภอ --</option>';
+
+        districtPayload.data.forEach(district => {
+            const option = document.createElement("option");
+
+            option.value = district.name_en;
+            option.textContent = district.name_th;
+
+            districtSelect.appendChild(option);
+        });
+
+        districtSelect.disabled = false;
+
+    } catch (error) {
+        console.error("District Error:", error);
+
+        districtSelect.innerHTML =
+            '<option value="">โหลดอำเภอไม่สำเร็จ</option>';
+    }
+});
+
+// เมื่อเลือกอำเภอ ให้โหลดสภาพอากาศตามพื้นที่
+districtSelect.addEventListener("change", () => {
+
+    if (!provinceSelect.value || !districtSelect.value) {
+        return;
+    }
+
+        loadWeather(
+        provinceSelect.value,
+        districtSelect.value
+    );
+
+});
+
+// ต้องอยู่หลังโค้ดด้านบน
 })();
+
+
+
+   

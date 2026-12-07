@@ -2269,3 +2269,39 @@ input[type="file"]:focus-visible {
     visibility: visible !important;
     font-weight: 700 !important;
 }
+/* FIX WEATHER DROPDOWN TEXT VISIBILITY */
+.weather-widget select,
+.weather-widget select:focus {
+    background-color: #ffffff !important;
+    color: #173b2d !important;
+    border: 1px solid #b8d5c3;
+}
+
+.weather-widget select option {
+    background-color: #ffffff !important;
+    color: #173b2d !important;
+}
+
+/* PlantCare AI - District Dropdown Fix */
+
+#weatherProvince,
+#weatherDistrict {
+    background-color: #173b2d !important;
+    color: #ffffff !important;
+    border: 1px solid #72a889 !important;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 15px;
+}
+
+#weatherProvince option,
+#weatherDistrict option {
+    background-color: #173b2d;
+    color: #ffffff;
+}
+
+#weatherProvince:disabled,
+#weatherDistrict:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
