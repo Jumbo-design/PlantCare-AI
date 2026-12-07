@@ -490,6 +490,7 @@ if (themeSelect && saveThemeBtn) {
             <p>🌱 ${file.name}</p>
             <small>เลือกรูปภาพเรียบร้อยแล้ว</small>
         `;
+        window.showPlantToast("เลือกรูปต้นไม้เรียบร้อยแล้ว 🌱");
     }
 
     uploadInput.addEventListener("change", () => {
