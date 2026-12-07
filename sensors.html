@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sensor Data | PlantCare AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="main">
+
+  <header class="topbar">
+    <div>
+      <h1>◉ Sensor Data</h1>
+      <p>ระบบตรวจสอบและติดตามข้อมูลจากเซนเซอร์</p>
+    </div>
+    <span class="offline">Waiting for Sensors</span>
+  </header>
+
+  <section class="welcome">
+    <div>
+      <p>SMART AGRICULTURE TECHNOLOGY</p>
+      <h2>Sensor Monitoring Center</h2>
+      <span>ข้อมูลสภาพแวดล้อมสำหรับการดูแลต้นไม้</span>
+    </div>
+    <div class="welcome-icon">📊</div>
+  </section>
+
+  <h2 class="section-title">
+    Current Sensor Values | ค่าจากเซนเซอร์
+  </h2>
+
+  <section class="stats">
+
+    <article class="stat-card">
+      <div class="sensor-icon">💧</div>
+      <h3>Soil Moisture</h3>
+      <p>ความชื้นในดิน</p>
+      <h2>-- %</h2>
+      <small>Waiting for sensor</small>
+    </article>
+
+    <article class="stat-card">
+      <div class="sensor-icon">🌡️</div>
+      <h3>Temperature</h3>
+      <p>อุณหภูมิ</p>
+      <h2>-- °C</h2>
+      <small>Waiting for sensor</small>
+    </article>
+
+    <article class="stat-card">
+      <div class="sensor-icon">🔌</div>
+      <h3>Sensor Connection</h3>
+      <p>สถานะการเชื่อมต่อ</p>
+      <h2 class="offline">Offline</h2>
+      <small>ESP32 not connected</small>
+    </article>
+
+  </section>
+
+  <h2 class="section-title">
+    Sensor Charts | กราฟข้อมูลเซนเซอร์
+  </h2>
+
+  <section class="content-grid">
+
+    <article class="panel">
+      <h3>💧 Soil Moisture History</h3>
+      <p>ประวัติความชื้นในดิน (%)</p>
+
+      <div class="chart-placeholder">
+        <div class="chart-icon">📈</div>
+        <h3>No Data Available</h3>
+        <p>รอข้อมูลจาก Soil Moisture Sensor</p>
+      </div>
+    </article>
+
+    <article class="panel">
+      <h3>🌡️ Temperature History</h3>
+      <p>ประวัติอุณหภูมิ (°C)</p>
+
+      <div class="chart-placeholder">
+        <div class="chart-icon">📉</div>
+        <h3>No Data Available</h3>
+        <p>รอข้อมูลจากเซนเซอร์อุณหภูมิ</p>
+      </div>
+    </article>
+
+  </section>
+
+  <h2 class="section-title">
+    Sensor History | ประวัติข้อมูลเซนเซอร์
+  </h2>
+
+  <section class="panel">
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Date / Time</th>
+            <th>Soil Moisture</th>
+            <th>Temperature</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td colspan="4" style="text-align:center">
+              ยังไม่มีข้อมูลจากเซนเซอร์
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>PlantCare AI © 2026 | Sensor Monitoring System</footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

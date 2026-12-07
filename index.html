@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlantCare AI | Smart Plant Monitoring</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="logo">🌱</span>
+      <div>
+        <h2>PlantCare AI</h2>
+        <small>SMART PLANT SYSTEM</small>
+      </div>
+    </div>
+
+    <p class="menu-label">MAIN MENU</p>
+
+    <nav>
+      <a href="#" class="active">▦ Dashboard</a>
+      <a href="#">🌿 Plant Monitor</a>
+      <a href="#">📷 Live Camera</a>
+      <a href="#">✦ AI Analysis</a>
+      <a href="#">◉ Sensor Data</a>
+      <a href="#">◷ History</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="#">⚙ Settings</a>
+      <p>PlantCare AI v1.0</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="pageTitle">Dashboard</h1>
+        <p>ระบบติดตามและดูแลต้นไม้อัจฉริยะ</p>
+      </div>
+      <button id="languageBtn">EN / TH</button>
+    </header>
+
+    <section class="welcome">
+      <div>
+        <p>SMART AGRICULTURE TECHNOLOGY</p>
+        <h2>ยินดีต้อนรับสู่ PlantCare AI 🌿</h2>
+        <span>ระบบติดตามสุขภาพต้นไม้ด้วยเทคโนโลยี AI</span>
+      </div>
+      <div class="welcome-icon">🌳</div>
+    </section>
+
+    <h2 class="section-title">ภาพรวมระบบ | Overview</h2>
+
+<section class="sensor-section">
+  <h2 class="section-title">
+    ข้อมูลเซนเซอร์ | Sensor Monitoring
+  </h2>
+
+  <div class="sensor-grid">
+
+    <article class="sensor-card">
+      <div class="sensor-icon">💧</div>
+      <h3>Soil Moisture</h3>
+      <p>ความชื้นในดิน</p>
+      <div class="sensor-value" id="moistureValue">-- %</div>
+      <small id="moistureStatus">Waiting for sensor</small>
+    </article>
+
+    <article class="sensor-card">
+      <div class="sensor-icon">🌡️</div>
+      <h3>Temperature</h3>
+      <p>อุณหภูมิ</p>
+      <div class="sensor-value" id="temperatureValue">-- °C</div>
+      <small>Waiting for sensor</small>
+    </article>
+
+    <article class="sensor-card">
+      <div class="sensor-icon">📡</div>
+      <h3>Connection</h3>
+      <p>สถานะการเชื่อมต่อ</p>
+      <div class="sensor-value offline" id="sensorConnection">
+        Offline
+      </div>
+      <small>ESP32 not connected</small>
+    </article>
+
+  </div>
+</section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <h3>📷 Live Plant Camera</h3>
+        <div class="camera">
+          <span>🌱</span>
+          <p>Camera is not connected</p>
+          <small>กรุณาเชื่อมต่อ ESP32-CAM</small>
+        </div>
+      </article>
+
+      <article class="panel">
+        <h3>✦ AI Plant Analysis</h3>
+        <div class="analysis">
+          <div class="ai-icon">✦</div>
+          <h3>AI Analysis</h3>
+          <p>ยังไม่มีภาพหรือข้อมูลสำหรับวิเคราะห์</p>
+          <button disabled>Start Analysis</button>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      PlantCare AI © 2026 | Smart Plant Monitoring System
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

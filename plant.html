@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plant Monitor | PlantCare AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="main">
+
+  <header class="topbar">
+    <div>
+      <h1>🌿 Plant Monitor</h1>
+      <p>Individual Plant Profile & Growth Tracking</p>
+    </div>
+    <span class="offline">Monitoring Profile</span>
+  </header>
+
+  <section class="panel plant-profile">
+    <div class="plant-photo">
+      <span>🌱</span>
+      <p>Plant Image</p>
+      <small>รอภาพจาก ESP32-CAM</small>
+    </div>
+
+    <div class="plant-info">
+      <p class="menu-label">MY PLANT PROFILE</p>
+      <h2 id="plantName">My Plant</h2>
+      <p>ชื่อวิทยาศาสตร์: ยังไม่ได้ระบุ</p>
+      <p>วันที่เริ่มติดตาม: --</p>
+      <p>สถานะ: <span class="offline">Waiting for Data</span></p>
+      <button id="editPlantBtn">Edit Plant Profile</button>
+    </div>
+  </section>
+
+  <h2 class="section-title">Growth Records | บันทึกการเติบโต</h2>
+
+  <section class="stats">
+    <article class="stat-card">
+      <span>🌿 Plant Height</span>
+      <h2>-- cm</h2>
+      <small>ยังไม่มีข้อมูล</small>
+    </article>
+
+    <article class="stat-card">
+      <span>🍃 Leaf Count</span>
+      <h2>--</h2>
+      <small>ยังไม่มีข้อมูล</small>
+    </article>
+
+    <article class="stat-card">
+      <span>📅 Monitoring Days</span>
+      <h2>--</h2>
+      <small>ยังไม่มีข้อมูล</small>
+    </article>
+  </section>
+
+  <h2 class="section-title">Growth Chart | กราฟการเติบโต</h2>
+
+  <section class="panel">
+    <h3>Plant Growth History</h3>
+    <div class="chart-placeholder">
+      <span>📈</span>
+      <p>ยังไม่มีข้อมูลสำหรับสร้างกราฟ</p>
+      <small>กราฟจะแสดงเมื่อมีการบันทึกข้อมูลจริง</small>
+    </div>
+  </section>
+
+  <h2 class="section-title">Care Recommendations | คำแนะนำการดูแล</h2>
+
+  <section class="content-grid">
+    <article class="panel">
+      <h3>💧 Watering</h3>
+      <p>รอข้อมูลความชื้นในดินเพื่อประกอบคำแนะนำการรดน้ำ</p>
+    </article>
+
+    <article class="panel">
+      <h3>☀️ Light & Environment</h3>
+      <p>ยังไม่มีข้อมูลสภาพแวดล้อมสำหรับประเมิน</p>
+    </article>
+  </section>
+
+  <h2 class="section-title">Care Journal | บันทึกการดูแล</h2>
+
+  <section class="panel">
+    <label for="careType">กิจกรรมการดูแล</label>
+    <select id="careType">
+      <option value="Watering">รดน้ำ | Watering</option>
+      <option value="Fertilizing">ใส่ปุ๋ย | Fertilizing</option>
+      <option value="Pruning">ตัดแต่งใบ | Pruning</option>
+      <option value="Other">อื่น ๆ | Other</option>
+    </select>
+
+    <label for="careNote">รายละเอียด</label>
+    <textarea id="careNote" rows="3"
+      placeholder="บันทึกสิ่งที่ทำกับต้นไม้..."></textarea>
+
+    <button id="saveCareBtn">Save Care Record</button>
+
+    <div id="careRecords">
+      <p>ยังไม่มีประวัติการดูแล</p>
+    </div>
+  </section>
+
+  <footer>PlantCare AI © 2026</footer>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

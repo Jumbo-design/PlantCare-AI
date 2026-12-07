@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Analysis | PlantCare AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="main">
+
+  <header class="topbar">
+    <div>
+      <h1>✦ AI Plant Analysis</h1>
+      <p>ระบบวิเคราะห์ภาพและประเมินสภาพต้นไม้</p>
+    </div>
+    <span class="offline">AI Not Connected</span>
+  </header>
+
+  <section class="welcome">
+    <div>
+      <p>ARTIFICIAL INTELLIGENCE</p>
+      <h2>Smart Plant Analysis</h2>
+      <span>วิเคราะห์ข้อมูลต้นไม้ด้วยเทคโนโลยี AI</span>
+    </div>
+    <div class="welcome-icon">🧠</div>
+  </section>
+
+  <h2 class="section-title">Image Upload | อัปโหลดภาพต้นไม้</h2>
+
+  <section class="panel">
+    <label for="plantImage">
+      เลือกภาพต้นไม้จากอุปกรณ์
+    </label>
+
+    <input type="file" id="plantImage" accept="image/*">
+
+    <div class="image-preview" id="imagePreview">
+      <span>🌱</span>
+      <p>Plant Image Preview</p>
+      <small>ภาพตัวอย่างจะแสดงที่นี่</small>
+    </div>
+
+    <button id="analyzeBtn" disabled>
+      ✦ Analyze Plant
+    </button>
+  </section>
+
+  <h2 class="section-title">Analysis Results | ผลการวิเคราะห์</h2>
+
+  <section class="panel">
+    <div class="analysis-result">
+      <div class="ai-icon">✦</div>
+      <h3 id="resultTitle">Waiting for Analysis</h3>
+      <p id="resultText">
+        กรุณาเชื่อมต่อระบบ AI ก่อนเริ่มวิเคราะห์ภาพ
+      </p>
+      <span class="offline">AI Service Not Connected</span>
+    </div>
+  </section>
+
+  <h2 class="section-title">
+    Care Recommendations | คำแนะนำการดูแล
+  </h2>
+
+  <section class="content-grid">
+    <article class="panel">
+      <h3>💧 Watering</h3>
+      <p>รอผลการประเมินเพื่อให้คำแนะนำ</p>
+    </article>
+
+    <article class="panel">
+      <h3>🌿 Plant Care</h3>
+      <p>ยังไม่มีข้อมูลสำหรับสร้างคำแนะนำ</p>
+    </article>
+  </section>
+
+  <footer>PlantCare AI © 2026</footer>
+
+</main>
+
+<script src="script.js"></script>
+<script>
+const imageInput = document.getElementById("plantImage");
+const preview = document.getElementById("imagePreview");
+const analyzeBtn = document.getElementById("analyzeBtn");
+
+imageInput.addEventListener("change", () => {
+  const file = imageInput.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("กรุณาเลือกไฟล์รูปภาพ");
+    imageInput.value = "";
+    return;
+  }
+
+  const imageURL = URL.createObjectURL(file);
+
+  preview.innerHTML = "";
+
+  const img = document.createElement("img");
+  img.src = imageURL;
+  img.alt = "Plant preview";
+
+  img.style.maxWidth = "100%";
+  img.style.maxHeight = "300px";
+  img.style.objectFit = "contain";
+  img.style.borderRadius = "12px";
+
+  preview.appendChild(img);
+
+  analyzeBtn.disabled = false;
+});
+
+analyzeBtn.addEventListener("click", () => {
+  document.getElementById("resultTitle").textContent =
+    "AI Service Not Connected";
+
+  document.getElementById("resultText").textContent =
+    "อัปโหลดภาพสำเร็จ แต่ยังไม่มีระบบ AI สำหรับวิเคราะห์ภาพจริง";
+});
+</script>
+
+</body>
+</html>

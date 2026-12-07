@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Camera | PlantCare AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <h1>📷 Live Plant Camera</h1>
+        <p>ระบบแสดงภาพต้นไม้จาก ESP32-CAM</p>
+      </div>
+      <a href="index.html">← Dashboard</a>
+    </header>
+
+    <section class="panel">
+      <h2>Camera Monitoring</h2>
+
+      <div class="camera">
+        <span>🌱</span>
+        <p id="cameraStatus">Camera is not connected</p>
+        <small>รอเชื่อมต่อ ESP32-CAM</small>
+      </div>
+
+      <div style="margin-top:20px; display:flex; gap:10px;">
+        <button id="refreshBtn">Refresh Camera</button>
+        <button id="captureBtn">Capture Image</button>
+      </div>
+
+      <p id="captureStatus">ยังไม่มีภาพที่บันทึก</p>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+
+  <script>
+    document.getElementById("refreshBtn")
+      .addEventListener("click", () => {
+        document.getElementById("cameraStatus").textContent =
+          "Waiting for ESP32-CAM connection";
+      });
+
+    document.getElementById("captureBtn")
+      .addEventListener("click", () => {
+        document.getElementById("captureStatus").textContent =
+          "Camera is not connected yet";
+      });
+  </script>
+
+</body>
+</html>
