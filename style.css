@@ -601,3 +601,1112 @@ footer {
 .table-container th {
   font-size: 13px;
 }
+
+/* ===== HISTORY PAGE DESIGN ===== */
+
+.page-header {
+    margin-bottom: 28px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    color: #173f32;
+    margin: 0 0 8px;
+    font-weight: 700;
+}
+
+.page-header p {
+    color: #718078;
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Sensor summary cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 24px 0;
+}
+
+.stats-grid .card {
+    background: #ffffff;
+    border: 1px solid #e5ece7;
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: 0 4px 14px rgba(25, 65, 49, 0.05);
+    min-width: 0;
+}
+
+.stats-grid .card h3 {
+    color: #557064;
+    font-size: 14px;
+    margin: 0 0 12px;
+}
+
+.stats-grid .card p {
+    color: #8a9890;
+    font-size: 13px;
+    margin: 0 0 18px;
+}
+
+.stats-grid .card h2 {
+    color: #1d6048;
+    font-size: 28px;
+    margin: 0;
+}
+
+/* History sections */
+.main > .card {
+    background: #ffffff;
+    border: 1px solid #e5ece7;
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 14px rgba(25, 65, 49, 0.04);
+}
+
+.main > .card h2 {
+    color: #173f32;
+    font-size: 20px;
+    margin: 0 0 10px;
+}
+
+.main > .card > p {
+    color: #78877e;
+    font-size: 14px;
+}
+
+/* History table */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 18px;
+    border-radius: 12px;
+}
+
+.table-container table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.table-container thead {
+    background: #edf5ef;
+}
+
+.table-container th {
+    color: #285b45;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    padding: 16px;
+    white-space: nowrap;
+}
+
+.table-container td {
+    color: #53645a;
+    font-size: 13px;
+    padding: 16px;
+    border-bottom: 1px solid #edf1ed;
+}
+
+.table-container tbody tr:hover {
+    background: #f7faf7;
+}
+
+/* Analysis history */
+.main > .card:last-child {
+    border-left: 4px solid #4c9871;
+}
+
+/* Desktop spacing */
+@media (min-width: 1100px) {
+    .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Smaller screens */
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main > .card {
+        padding: 16px;
+    }
+
+    .page-header h1 {
+        font-size: 25px;
+    }
+}
+
+/* ===== PLANTCARE AI DARK MODE ===== */
+
+html[data-theme="dark"] body {
+    background: #111a16;
+    color: #e5eee8;
+}
+
+html[data-theme="dark"] .main {
+    background: #111a16;
+    color: #e5eee8;
+}
+
+html[data-theme="dark"] .page-header h1,
+html[data-theme="dark"] .main h1,
+html[data-theme="dark"] .main h2,
+html[data-theme="dark"] .main h3 {
+    color: #e5eee8;
+}
+
+html[data-theme="dark"] .main p,
+html[data-theme="dark"] .main label,
+html[data-theme="dark"] .main span {
+    color: #b8c9bf;
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .stats-grid .card {
+    background: #1d2b24;
+    border-color: #34483c;
+    color: #e5eee8;
+    box-shadow: none;
+}
+
+html[data-theme="dark"] .table-container,
+html[data-theme="dark"] table {
+    background: #1d2b24;
+}
+
+html[data-theme="dark"] .table-container thead {
+    background: #293d31;
+}
+
+html[data-theme="dark"] .table-container th {
+    color: #c6e5d0;
+}
+
+html[data-theme="dark"] .table-container td {
+    color: #d5e2d9;
+    border-color: #34483c;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    background: #25372d;
+    color: #ffffff;
+    border-color: #486052;
+}
+
+html[data-theme="dark"] button {
+    background: #347456;
+    color: #ffffff;
+}
+
+/* ===== DARK MODE CONTRAST FIX ===== */
+
+/* Main background */
+html[data-theme="dark"] body,
+html[data-theme="dark"] .main {
+    background: #111a16 !important;
+    color: #e8f1eb !important;
+}
+
+/* All cards across every page */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .main .card,
+html[data-theme="dark"] .stats-grid .card {
+    background: #1e3027 !important;
+    color: #e8f1eb !important;
+    border: 1px solid #385343 !important;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18) !important;
+}
+
+/* Card headings */
+html[data-theme="dark"] .card h1,
+html[data-theme="dark"] .card h2,
+html[data-theme="dark"] .card h3,
+html[data-theme="dark"] .card h4,
+html[data-theme="dark"] .main h1,
+html[data-theme="dark"] .main h2,
+html[data-theme="dark"] .main h3 {
+    color: #e8f1eb !important;
+}
+
+/* Card text */
+html[data-theme="dark"] .card p,
+html[data-theme="dark"] .card span,
+html[data-theme="dark"] .card label,
+html[data-theme="dark"] .card small,
+html[data-theme="dark"] .card strong {
+    color: #c5d8cb !important;
+}
+
+/* Header text */
+html[data-theme="dark"] .page-header p {
+    color: #b8cbbf !important;
+}
+
+/* Inner panels and placeholders */
+html[data-theme="dark"] .card .placeholder,
+html[data-theme="dark"] .card .chart-container,
+html[data-theme="dark"] .card .image-container {
+    background: #263d31 !important;
+    color: #dcebe1 !important;
+}
+
+/* Tables */
+html[data-theme="dark"] table {
+    background: #1e3027 !important;
+}
+
+html[data-theme="dark"] th {
+    background: #2c4838 !important;
+    color: #e8f1eb !important;
+}
+
+html[data-theme="dark"] td {
+    color: #d4e3d9 !important;
+    border-color: #385343 !important;
+}
+
+/* Form controls */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+    background: #263d31 !important;
+    color: #ffffff !important;
+    border: 1px solid #54715e !important;
+}
+
+/* Buttons */
+html[data-theme="dark"] button {
+    background: #347456;
+    color: #ffffff !important;
+    border-color: #4c9871;
+}
+
+/* Keep sidebar readable */
+html[data-theme="dark"] .sidebar {
+    background: #173e30 !important;
+}
+
+/* ===== PLANT MONITOR DARK MODE FIX ===== */
+
+html[data-theme="dark"] .plant-profile,
+html[data-theme="dark"] .plant-profile-card,
+html[data-theme="dark"] .growth-card,
+html[data-theme="dark"] .growth-record,
+html[data-theme="dark"] .growth-chart,
+html[data-theme="dark"] .chart-card,
+html[data-theme="dark"] .plant-info,
+html[data-theme="dark"] .plant-image,
+html[data-theme="dark"] .image-placeholder {
+    background: #1e3027 !important;
+    color: #e8f1eb !important;
+    border-color: #385343 !important;
+}
+
+html[data-theme="dark"] .main section,
+html[data-theme="dark"] .main article {
+    background-color: #1e3027;
+    color: #e8f1eb;
+}
+
+html[data-theme="dark"] .main section h2,
+html[data-theme="dark"] .main section h3,
+html[data-theme="dark"] .main section p,
+html[data-theme="dark"] .main section span,
+html[data-theme="dark"] .main section small {
+    color: #d4e3d9;
+}
+
+html[data-theme="dark"] .main .card,
+html[data-theme="dark"] .main .card * {
+    color: #d4e3d9;
+}
+
+html[data-theme="dark"] .main .card h1,
+html[data-theme="dark"] .main .card h2,
+html[data-theme="dark"] .main .card h3 {
+    color: #f0f6f2;
+}
+
+/* ===== PLANT MONITOR: DARK MODE DETAILS ===== */
+
+/* Plant profile */
+html[data-theme="dark"] .plant-profile {
+    background: #1e3027 !important;
+    border-color: #385343 !important;
+}
+
+html[data-theme="dark"] .plant-photo {
+    background: #263d31 !important;
+    border: 1px solid #385343;
+    border-radius: 14px;
+}
+
+html[data-theme="dark"] .plant-photo p,
+html[data-theme="dark"] .plant-photo small {
+    color: #c5d8cb !important;
+}
+
+html[data-theme="dark"] .plant-info {
+    background: transparent !important;
+}
+
+html[data-theme="dark"] .plant-info h2,
+html[data-theme="dark"] .plant-info p {
+    color: #e8f1eb !important;
+}
+
+/* Growth statistics */
+html[data-theme="dark"] .stats .stat-card {
+    background: #1e3027 !important;
+    border: 1px solid #385343 !important;
+    color: #e8f1eb !important;
+}
+
+html[data-theme="dark"] .stat-card h2,
+html[data-theme="dark"] .stat-card span,
+html[data-theme="dark"] .stat-card small {
+    color: #d4e3d9 !important;
+}
+
+/* Growth chart */
+html[data-theme="dark"] .chart-placeholder {
+    background: #263d31 !important;
+    border: 1px dashed #54715e !important;
+    border-radius: 12px;
+    color: #e8f1eb !important;
+}
+
+html[data-theme="dark"] .chart-placeholder p,
+html[data-theme="dark"] .chart-placeholder small {
+    color: #c5d8cb !important;
+}
+
+/* Care recommendations and journal */
+html[data-theme="dark"] .content-grid .panel,
+html[data-theme="dark"] #careRecords {
+    background: #1e3027 !important;
+    color: #e8f1eb !important;
+}
+
+html[data-theme="dark"] .panel label {
+    color: #d4e3d9 !important;
+}
+
+/* ===== DARK MODE BORDER COLOR FIX ===== */
+
+/* เปลี่ยนกรอบทุก Panel */
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .plant-profile,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .content-grid .panel,
+html[data-theme="dark"] #careRecords {
+    border: 1px solid #385343 !important;
+    outline: none !important;
+}
+
+/* กรอบพื้นที่กราฟ */
+html[data-theme="dark"] .chart-placeholder {
+    border: 1px dashed #54715e !important;
+}
+
+/* กรอบช่องกรอกข้อมูล */
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] input {
+    border: 1px solid #385343 !important;
+}
+
+/* กรอบเมื่อเลื่อนเมาส์ */
+html[data-theme="dark"] .panel:hover,
+html[data-theme="dark"] .stat-card:hover {
+    border-color: #4c8061 !important;
+}
+
+/* ===== DASHBOARD DARK MODE FIX ===== */
+
+html[data-theme="dark"] .camera {
+    background: #263d31 !important;
+    border: 1px solid #385343 !important;
+    color: #e8f1eb !important;
+}
+
+html[data-theme="dark"] .camera p,
+html[data-theme="dark"] .camera small {
+    color: #c5d8cb !important;
+}
+
+html[data-theme="dark"] .sensor-card {
+    background: #1e3027 !important;
+    border: 1px solid #385343 !important;
+    color: #e8f1eb !important;
+}
+
+html[data-theme="dark"] .sensor-card h3,
+html[data-theme="dark"] .sensor-card p,
+html[data-theme="dark"] .sensor-card small {
+    color: #e0ece4 !important;
+}
+
+html[data-theme="dark"] .sensor-value {
+    color: #8bc9a1 !important;
+}
+
+/* ===== LIVE CAMERA DARK MODE ===== */
+
+html[data-theme="dark"] .main > .panel {
+    background: #1e3027 !important;
+    border: 1px solid #385343 !important;
+    color: #e8f1eb !important;
+    box-shadow: none !important;
+}
+
+html[data-theme="dark"] .main > .panel h2,
+html[data-theme="dark"] .main > .panel p,
+html[data-theme="dark"] .main > .panel a {
+    color: #e8f1eb;
+}
+
+html[data-theme="dark"] .main > .panel .camera {
+    background: #263d31 !important;
+    border: 1px solid #385343 !important;
+    color: #e8f1eb !important;
+}
+
+html[data-theme="dark"] .main > .panel .camera p,
+html[data-theme="dark"] .main > .panel .camera small {
+    color: #c5d8cb !important;
+}
+
+/* ===== AI ANALYSIS DARK MODE FIX ===== */
+
+/* Main panels */
+html[data-theme="dark"] .main > .panel {
+    background: #1e3027 !important;
+    border: 1px solid #385343 !important;
+    color: #e8f1eb !important;
+}
+
+/* Image preview */
+html[data-theme="dark"] .image-preview {
+    background: #263d31 !important;
+    border: 1px dashed #54715e !important;
+    color: #e8f1eb !important;
+}
+
+html[data-theme="dark"] .image-preview p,
+html[data-theme="dark"] .image-preview small {
+    color: #c5d8cb !important;
+}
+
+/* Analysis result */
+html[data-theme="dark"] .analysis-result {
+    background: transparent !important;
+    color: #e8f1eb !important;
+}
+
+html[data-theme="dark"] .analysis-result h3,
+html[data-theme="dark"] .analysis-result p {
+    color: #e0ece4 !important;
+}
+
+/* Care recommendations */
+html[data-theme="dark"] .content-grid .panel {
+    background: #1e3027 !important;
+    border: 1px solid #385343 !important;
+    color: #e8f1eb !important;
+}
+
+html[data-theme="dark"] .content-grid .panel h3,
+html[data-theme="dark"] .content-grid .panel p {
+    color: #e0ece4 !important;
+}
+
+/* File input */
+html[data-theme="dark"] input[type="file"] {
+    background: #263d31 !important;
+    color: #e8f1eb !important;
+    border: 1px solid #385343 !important;
+}
+
+/* ===== HISTORY TABLE DARK MODE HOVER FIX ===== */
+
+html[data-theme="dark"] table tbody tr,
+html[data-theme="dark"] .table-container tbody tr {
+    background: #1e3027 !important;
+    transition: background 0.2s ease;
+}
+
+html[data-theme="dark"] table tbody tr td,
+html[data-theme="dark"] .table-container tbody tr td {
+    background: transparent !important;
+    color: #e0ece4 !important;
+}
+
+/* เมื่อเลื่อนเมาส์ไปชี้แถวข้อมูล */
+html[data-theme="dark"] table tbody tr:hover,
+html[data-theme="dark"] .table-container tbody tr:hover {
+    background: #2b4938 !important;
+}
+
+html[data-theme="dark"] table tbody tr:hover td,
+html[data-theme="dark"] .table-container tbody tr:hover td {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+/* ===== FIX DASHBOARD CARD ALIGNMENT ===== */
+
+html[data-theme="dark"] .sensor-section,
+html[data-theme="dark"] .sensor-grid,
+html[data-theme="dark"] .content-grid {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Sensor cards */
+html[data-theme="dark"] .sensor-grid {
+    gap: 16px;
+}
+
+html[data-theme="dark"] .sensor-card {
+    box-sizing: border-box;
+    border: 1px solid #385343 !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+}
+
+/* Camera and AI cards */
+html[data-theme="dark"] .content-grid .panel {
+    box-sizing: border-box;
+    border: 1px solid #385343 !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+}
+
+/* Remove extra background around sections */
+html[data-theme="dark"] .sensor-section,
+html[data-theme="dark"] .content-grid {
+    padding: 0 !important;
+}
+
+/* Fix Plant Monitor Growth Records */
+
+html[data-theme="dark"] .stats {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    gap: 16px;
+}
+
+html[data-theme="dark"] .stats .stat-card {
+    background: #1c3329 !important;
+    border: 1px solid #385343 !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+}
+/* Fix History sensor card alignment */
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    overflow: visible;
+}
+
+.sensor-grid .sensor-card {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    border-radius: 16px;
+}
+/* HISTORY CARD LAYOUT */
+body .main section.stats-grid.history-stats {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 20px 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body .main section.stats-grid.history-stats > .card {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 700px) {
+    body .main section.stats-grid.history-stats {
+        grid-template-columns: 1fr !important;
+    }
+}
+/* Fix History card container */
+.history-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    padding: 0 !important;
+    margin: 20px 0;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+.history-stats > .card {
+    box-sizing: border-box;
+    width: 100%;
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+@media (max-width: 800px) {
+    .history-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== PlantCare AI Interactive Effects ===== */
+
+/* Smooth page appearance */
+.main {
+    animation: pageFade 0.6s ease;
+}
+
+@keyframes pageFade {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Card hover effects */
+.card,
+.panel,
+.sensor-card,
+.stat-card {
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.card:hover,
+.panel:hover,
+.sensor-card:hover,
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: #55b889;
+    box-shadow: 0 8px 24px rgba(53, 160, 111, 0.14);
+}
+
+/* Button effects */
+button {
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                filter 0.2s ease;
+}
+
+button:not(:disabled):hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+    box-shadow: 0 5px 15px rgba(53, 160, 111, 0.2);
+}
+
+button:not(:disabled):active {
+    transform: scale(0.97);
+}
+
+/* Sidebar menu effects */
+.sidebar nav a {
+    transition: background 0.25s ease,
+                transform 0.25s ease;
+}
+
+.sidebar nav a:hover {
+    transform: translateX(4px);
+}
+
+/* Respect reduced-motion settings */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===== Sensor Status Indicator ===== */
+
+.offline {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffad70;
+    font-weight: 600;
+}
+
+.offline::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    border-radius: 50%;
+    background: #ff8a65;
+    box-shadow: 0 0 8px rgba(255, 138, 101, 0.6);
+    animation: statusPulse 1.8s infinite;
+}
+
+.online {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #62d99b;
+    font-weight: 600;
+}
+
+.online::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    border-radius: 50%;
+    background: #62d99b;
+    box-shadow: 0 0 8px rgba(98, 217, 155, 0.6);
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+}
+
+/* ===== Growth Chart Animation ===== */
+
+.growth-chart {
+    position: relative;
+    min-height: 230px;
+    overflow: hidden;
+    background: #263d31 !important;
+    border: 1px solid #385343 !important;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.chart-decoration {
+    position: absolute;
+    inset: 20px;
+    opacity: 0.55;
+}
+
+.chart-grid-line {
+    height: 1px;
+    width: 100%;
+    margin: 38px 0;
+    background: rgba(150, 190, 165, 0.16);
+}
+
+.growth-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.growth-line {
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: drawGrowth 2.5s ease forwards;
+}
+
+@keyframes drawGrowth {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.chart-empty-message {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding-top: 55px;
+    color: #e8f1eb;
+}
+
+.chart-empty-message span {
+    font-size: 25px;
+}
+
+.chart-empty-message p {
+    color: #e8f1eb;
+    font-weight: 600;
+}
+
+.chart-empty-message small {
+    color: #b8cbbf;
+}
+
+/* Button interaction */
+button {
+    transition: background 0.25s ease,
+                transform 0.2s ease,
+                box-shadow 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(53, 160, 111, 0.2);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button:focus-visible {
+    outline: 2px solid #62c995;
+    outline-offset: 3px;
+}
+.care-records-empty {
+    min-height: 72px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 16px;
+}
+
+.care-records-empty p {
+    margin: 0;
+    color: var(--text-secondary, #b8cbbf);
+}
+
+/* Care Journal animation */
+#careRecords > * {
+    animation: careRecordFade 0.45s ease both;
+}
+
+@keyframes careRecordFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#careRecords > * {
+    padding: 12px 15px;
+    margin: 8px 0;
+    border-radius: 10px;
+    background: rgba(98, 201, 149, 0.07);
+    border: 1px solid rgba(98, 201, 149, 0.15);
+}
+
+/* PlantCare loading animation */
+.page-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 20px;
+    color: #62c995;
+    font-weight: 600;
+}
+
+.loading-spinner {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(98, 201, 149, 0.2);
+    border-top-color: #62c995;
+    border-radius: 50%;
+    animation: plantSpin 0.8s linear infinite;
+}
+
+@keyframes plantSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* PAGE TRANSITION OVERLAY */
+.page-loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    background: rgba(15, 35, 26, 0.94);
+    color: #e8f1eb;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease;
+}
+
+.page-loading-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.page-loading-overlay p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Beautiful Plant Image Upload */
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #385b48;
+    border-radius: 12px;
+    background: #20392d;
+    color: #dceee2;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+input[type="file"]:hover {
+    border-color: #62c995;
+    background: #294838;
+}
+
+input[type="file"]::file-selector-button {
+    padding: 11px 20px;
+    margin-right: 14px;
+    border: none;
+    border-radius: 9px;
+    background: #367b5a;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: #4b9d73;
+    transform: translateY(-2px);
+}
+
+input[type="file"]:focus-visible {
+    outline: 2px solid #62c995;
+    outline-offset: 3px;
+}
+
+/* Drag and Drop Upload Effect */
+.image-preview {
+    transition: border-color 0.3s ease,
+                background 0.3s ease,
+                transform 0.3s ease;
+}
+
+.image-preview.drag-over {
+    border: 2px dashed #62c995 !important;
+    background: rgba(98, 201, 149, 0.13) !important;
+    transform: scale(1.01);
+    box-shadow: 0 0 22px rgba(98, 201, 149, 0.18);
+}
+
+.image-preview img {
+    max-width: 100%;
+    max-height: 280px;
+    object-fit: contain;
+    border-radius: 12px;
+    animation: imageAppear 0.45s ease;
+}
+
+@keyframes imageAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* PLANTCARE TOAST DESIGN */
+.plant-toast {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 10000;
+    min-width: 260px;
+    max-width: calc(100vw - 48px);
+    padding: 16px 22px;
+    border-radius: 12px;
+    background: #20392d;
+    color: #e8f5ec;
+    border: 1px solid #62c995;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(-15px);
+    pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+.plant-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.plant-toast.warning {
+    border-color: #e9b65c;
+}
+
+.plant-toast.info {
+    border-color: #73b9e8;
+}
+
+@media (max-width: 600px) {
+    .plant-toast {
+        right: 12px;
+        top: 12px;
+        left: 12px;
+        min-width: 0;
+    }
+}

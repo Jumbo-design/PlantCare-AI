@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | PlantCare AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="main">
+        <header class="page-header">
+            <h1>Settings</h1>
+            <p>ตั้งค่าและจัดการระบบ PlantCare AI</p>
+        </header>
+
+        <section class="card">
+            <h2>🌐 Language</h2>
+            <p>เลือกภาษาที่ต้องการใช้งาน</p>
+
+            <div class="setting-row">
+                <label for="languageSelect">Display Language</label>
+                <select id="languageSelect">
+                    <option value="th">ภาษาไทย</option>
+                    <option value="en">English</option>
+                </select>
+            </div>
+
+            <button id="saveLanguageBtn" type="button">
+                Save Language
+            </button>
+
+            <p id="languageMessage" role="status"></p>
+        </section>
+  
+<section class="card">
+    <h2>🎨 Appearance</h2>
+    <p>การตั้งค่ารูปแบบการแสดงผล</p>
+
+    <div class="setting-row">
+        <label for="themeSelect">Choose Theme</label>
+
+        <select id="themeSelect">
+            <option value="light">☀️ Light Mode</option>
+            <option value="dark">🌙 Dark Mode</option>
+        </select>
+    </div>
+
+    <button id="saveThemeBtn" type="button">
+        Save Theme
+    </button>
+
+    <p id="themeMessage" role="status"></p>
+</section>
+
+
+        <section class="card">
+            <h2>🌱 Plant Profile</h2>
+            <p>ข้อมูลต้นไม้ที่กำลังติดตาม</p>
+            <div class="setting-row">
+                <span>System</span>
+                <span>PlantCare AI v1.0</span>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>💾 Data Management</h2>
+            <p>จัดการประวัติข้อมูลของระบบ</p>
+            <div class="setting-row">
+                <span>Sensor History</span>
+                <span>Stored in this browser</span>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History | PlantCare AI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="main">
+        <header class="page-header">
+            <h1>History</h1>
+            <p>ประวัติการตรวจสอบและติดตามข้อมูลต้นไม้</p>
+        </header>
+
+        <section class="stats-grid history-stats">
+            <div class="card">
+                <h3>Soil Moisture</h3>
+                <p>ประวัติความชื้นในดิน</p>
+                <h2>-- %</h2>
+            </div>
+
+            <div class="card">
+                <h3>Temperature</h3>
+                <p>ประวัติอุณหภูมิ</p>
+                <h2>-- °C</h2>
+            </div>
+
+            <div class="card">
+                <h3>Air Humidity</h3>
+                <p>ประวัติความชื้นในอากาศ</p>
+                <h2>-- %</h2>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>History Records</h2>
+            <p>รายการข้อมูลที่บันทึกไว้จะแสดงที่นี่</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date & Time</th>
+                            <th>Soil Moisture</th>
+                            <th>Temperature</th>
+                            <th>Air Humidity</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTable">
+                        <tr>
+                            <td colspan="5">No data recorded yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Analysis History</h2>
+            <p>ประวัติการวิเคราะห์ภาพต้นไม้</p>
+            <p>No analysis recorded yet</p>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -62,11 +62,31 @@
 
   <section class="panel">
     <h3>Plant Growth History</h3>
-    <div class="chart-placeholder">
-      <span>📈</span>
-      <p>ยังไม่มีข้อมูลสำหรับสร้างกราฟ</p>
-      <small>กราฟจะแสดงเมื่อมีการบันทึกข้อมูลจริง</small>
+      
+<div class="chart-placeholder growth-chart">
+    <div class="chart-decoration">
+        <div class="chart-grid-line"></div>
+        <div class="chart-grid-line"></div>
+        <div class="chart-grid-line"></div>
+
+        <svg viewBox="0 0 600 180" class="growth-svg"
+             role="img" aria-label="กราฟตัวอย่างที่รอข้อมูลจริง">
+            <path class="growth-line"
+                  d="M20 145 L130 125 L240 132 L350 85 L460 95 L580 35"
+                  fill="none"
+                  stroke="#62c995"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </svg>
     </div>
+
+    <div class="chart-empty-message">
+        <span>📈</span>
+        <p>ยังไม่มีข้อมูลสำหรับสร้างกราฟ</p>
+        <small>เส้นนี้เป็นภาพตกแต่ง ไม่ใช่ข้อมูลการเติบโตจริง</small>
+    </div>
+</div>
   </section>
 
   <h2 class="section-title">Care Recommendations | คำแนะนำการดูแล</h2>
@@ -100,9 +120,9 @@
 
     <button id="saveCareBtn">Save Care Record</button>
 
-    <div id="careRecords">
-      <p>ยังไม่มีประวัติการดูแล</p>
-    </div>
+    <div id="careRecords" class="care-records-empty">
+    <p>ยังไม่มีประวัติการดูแล</p>
+</div>
   </section>
 
   <footer>PlantCare AI © 2026</footer>
