@@ -7,7 +7,8 @@ const pages = [
   { name: "Live Camera", file: "camera.html", icon: "📷" },
   { name: "AI Analysis", file: "analysis.html", icon: "✦" },
   { name: "Sensor Data", file: "sensors.html", icon: "◉" },
-  { name: "History", file: "history.html", icon: "◷" }
+  { name: "History", file: "history.html", icon: "◷" },
+  { name: "About Us", file: "about.html", icon: "ⓘ" }
 ];
 
 const currentPage =
@@ -76,6 +77,18 @@ function updateNavigation() {
 
 createSidebar();
 updateNavigation();
+
+// Add About Us to the original Dashboard sidebar without replacing existing links.
+(() => {
+  const nav = document.querySelector(".sidebar nav");
+  if (nav && !nav.querySelector('a[href="about.html"]')) {
+    const aboutLink = document.createElement("a");
+    aboutLink.href = "about.html";
+    aboutLink.textContent = "ⓘ About Us";
+    if (currentPage === "about.html") aboutLink.classList.add("active");
+    nav.appendChild(aboutLink);
+  }
+})();
 
 /* PAGE TRANSITION LOADING */
 const pageOverlay = document.createElement("div");
@@ -875,3 +888,24 @@ districtSelect.addEventListener("change", () => {
 
 
    
+
+/* GLOBAL QUICK THEME SWITCHER */
+(() => {
+  const host = document.querySelector(".topbar") || document.querySelector(".page-header");
+  if (!host || document.getElementById("quickThemeToggle")) return;
+  const button = document.createElement("button");
+  button.id = "quickThemeToggle";
+  button.type = "button";
+  button.className = "quick-theme-toggle";
+  const current = document.documentElement.getAttribute("data-theme") || localStorage.getItem("plantcare_theme") || "light";
+  const paint = theme => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("plantcare_theme", theme);
+    button.textContent = theme === "dark" ? "☀ Light mode" : "☾ Dark mode";
+    const select = document.getElementById("themeSelect");
+    if (select) select.value = theme;
+  };
+  paint(current);
+  button.addEventListener("click", () => paint((document.documentElement.getAttribute("data-theme") || "light") === "dark" ? "light" : "dark"));
+  host.appendChild(button);
+})();

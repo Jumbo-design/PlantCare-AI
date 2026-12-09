@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สมัครสมาชิก | PlantCare AI</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0b1712;
+      color: #e8f5ed;
+      font-family: Arial, sans-serif;
+    }
+
+    .signup-box {
+      width: min(90%, 420px);
+      padding: 32px;
+      border: 1px solid #28543d;
+      border-radius: 18px;
+      background: #14251c;
+    }
+
+    h1 { color: #55d68b; text-align: center; }
+
+    input, button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 14px;
+      border-radius: 9px;
+      font-size: 15px;
+    }
+
+    input {
+      border: 1px solid #41634f;
+      background: #0d1b13;
+      color: white;
+    }
+
+    button {
+      border: 0;
+      background: #159653;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    #message {
+      margin-top: 16px;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+
+    a { color: #65d995; }
+  </style>
+</head>
+<body>
+
+  <div class="signup-box">
+    <h1>PlantCare AI</h1>
+    <h2>สมัครสมาชิก</h2>
+
+    <form id="signupForm">
+      <input
+        id="displayName"
+        type="text"
+        placeholder="ชื่อที่แสดง"
+        required
+      >
+
+      <input
+        id="email"
+        type="email"
+        placeholder="อีเมล"
+        required
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="รหัสผ่านอย่างน้อย 8 ตัว"
+        minlength="8"
+        required
+      >
+
+      <button type="submit">สมัครสมาชิก</button>
+    </form>
+
+    <p id="message"></p>
+    <p>มีบัญชีแล้ว? <a href="login.html">เข้าสู่ระบบ</a></p>
+  </div>
+
+  <script type="module">
+    import { supabase } from "./supabase-config.js";
+
+    const form = document.getElementById("signupForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const displayName =
+        document.getElementById("displayName").value.trim();
+
+      const email =
+        document.getElementById("email").value.trim();
+
+      const password =
+        document.getElementById("password").value;
+
+      message.textContent = "กำลังสมัครสมาชิก...";
+
+      const { data, error } = await supabase.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            display_name: displayName
+          },
+          emailRedirectTo: new URL(
+            "login.html",
+            window.location.href
+          ).href
+        }
+      });
+
+      if (error) {
+        message.textContent = "สมัครไม่สำเร็จ: " + error.message;
+        return;
+      }
+
+      message.textContent =
+        "สมัครสำเร็จ! กรุณาตรวจสอบอีเมลเพื่อยืนยันบัญชี";
+
+      form.reset();
+    });
+  </script>
+
+</body>
+</html>

@@ -2305,3 +2305,118 @@ input[type="file"]:focus-visible {
     opacity: 0.65;
     cursor: not-allowed;
 }
+
+
+/* ===== PLANTCARE AI FUTURISTIC SMART GREENHOUSE REDESIGN ===== */
+:root {
+ --pc-bg:#07130f; --pc-surface:#0d2119; --pc-surface-2:#132b20; --pc-text:#eafff1; --pc-muted:#9bb8a6; --pc-border:rgba(115,211,157,.18); --pc-accent:#00f59b; --pc-accent-2:#7af0b7; --pc-shadow:0 18px 55px rgba(0,0,0,.22);
+}
+html[data-theme="light"] {
+ --pc-bg:#f2f8f4; --pc-surface:#ffffff; --pc-surface-2:#eaf5ee; --pc-text:#173528; --pc-muted:#668273; --pc-border:rgba(31,108,69,.15); --pc-accent:#078b57; --pc-accent-2:#35ad78; --pc-shadow:0 16px 42px rgba(26,77,50,.08);
+}
+html[data-theme="dark"] { color-scheme:dark; }
+html[data-theme="light"] { color-scheme:light; }
+body { background:radial-gradient(ellipse at 78% 0%, color-mix(in srgb,var(--pc-accent) 8%,transparent),transparent 34%),var(--pc-bg); color:var(--pc-text); transition:background .25s,color .25s; }
+.sidebar { background:linear-gradient(180deg,#061a12,#091f16 65%,#07150f); border-right:1px solid rgba(0,245,155,.16); box-shadow:12px 0 45px rgba(0,0,0,.12); }
+.brand { padding:10px 9px 22px; border-bottom:1px solid rgba(140,220,174,.14); margin-bottom:28px; }
+.logo { display:grid; place-items:center; width:46px;height:46px;border-radius:15px;background:rgba(0,245,155,.12);border:1px solid rgba(0,245,155,.3);font-size:25px; }
+.brand h2 { color:#effff5; letter-spacing:.2px; } .brand small,.menu-label { color:#8bbba0; letter-spacing:1.5px; }
+nav { gap:7px; } nav a,.sidebar-bottom a { border:1px solid transparent; border-radius:12px; padding:12px 14px; color:#b9d5c4; transition:.2s; }
+nav a:hover,nav a.active,.sidebar-bottom a:hover { background:linear-gradient(100deg,rgba(0,245,155,.17),rgba(0,245,155,.04));border-color:rgba(0,245,155,.2);color:#eafff1;box-shadow:inset 3px 0 var(--pc-accent); }
+.main { padding:34px clamp(18px,3vw,42px); }
+.topbar,.page-header { display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px; }
+.topbar h1,.page-header h1 { color:var(--pc-text);font-size:clamp(25px,3vw,34px);letter-spacing:-.6px; }
+.topbar p,.page-header p { color:var(--pc-muted); }
+.eyebrow { color:var(--pc-accent)!important;font-size:11px!important;font-weight:700;letter-spacing:2px;text-transform:uppercase; }
+.welcome,.about-hero { position:relative;overflow:hidden;border:1px solid rgba(0,245,155,.25);border-radius:24px;background:radial-gradient(circle at 80% 20%,rgba(0,245,155,.2),transparent 30%),linear-gradient(120deg,#09251a,#103d2a 62%,#0b2c20);box-shadow:var(--pc-shadow); }
+.welcome { padding:clamp(25px,4vw,42px);min-height:190px; }
+.welcome h2,.welcome span { color:#f0fff5; } .welcome p { color:#79eab0;letter-spacing:2px;font-size:11px;font-weight:700; }
+.welcome-icon { opacity:.95;filter:drop-shadow(0 0 25px rgba(0,245,155,.3)); }
+.section-title { color:var(--pc-text);font-size:19px;margin:30px 0 16px; }
+.panel,.sensor-card,.stat-card,.card { background:var(--pc-surface);color:var(--pc-text);border:1px solid var(--pc-border);border-radius:18px;box-shadow:var(--pc-shadow); }
+.panel p,.stat-card p,.sensor-card p,.panel small,.stat-card small,.sensor-card small { color:var(--pc-muted); }
+.panel h2,.panel h3,.stat-card h2,.stat-card h3,.sensor-card h3 { color:var(--pc-text); }
+.sensor-card,.stat-card { padding:22px; }
+.sensor-icon { display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--pc-accent) 12%,transparent); }
+.sensor-value,.stat-card h2 { color:var(--pc-accent)!important; }
+.gauge-inner { background:var(--pc-surface)!important; }
+.content-grid { gap:20px; }
+.camera,.chart-placeholder,.image-preview { background:var(--pc-surface-2);border:1px dashed var(--pc-border);color:var(--pc-muted);border-radius:16px; }
+.weather-widget { background:var(--pc-surface)!important;border:1px solid var(--pc-border)!important;color:var(--pc-text)!important;box-shadow:var(--pc-shadow); }
+.weather-widget * { color:var(--pc-text)!important;-webkit-text-fill-color:currentColor!important; }
+.weather-widget .weather-label { color:var(--pc-accent)!important; }
+.weather-widget .weather-details>div { background:var(--pc-surface-2)!important; }
+.weather-widget select,#weatherProvince,#weatherDistrict { background:var(--pc-surface-2)!important;color:var(--pc-text)!important;border:1px solid var(--pc-border)!important; }
+.weather-widget option { background:var(--pc-surface)!important;color:var(--pc-text)!important; }
+button,.quick-theme-toggle { border:1px solid rgba(0,245,155,.3);background:linear-gradient(110deg,#08784e,#0b9b65);color:#fff;border-radius:12px;font-weight:600;box-shadow:0 7px 20px rgba(0,150,90,.14); }
+button:hover,.quick-theme-toggle:hover { background:linear-gradient(110deg,#0a9660,#10b77a);transform:translateY(-1px); }
+.quick-theme-toggle { white-space:nowrap;padding:10px 14px;font-size:12px; }
+input,select,textarea { background:var(--pc-surface-2);color:var(--pc-text);border:1px solid var(--pc-border);border-radius:11px;padding:11px;font:inherit; }
+input:focus,select:focus,textarea:focus { outline:2px solid color-mix(in srgb,var(--pc-accent) 45%,transparent);outline-offset:2px; }
+table { color:var(--pc-text); } th { color:var(--pc-accent);background:var(--pc-surface-2); } td { border-color:var(--pc-border); }
+footer { color:var(--pc-muted);border-top:1px solid var(--pc-border);padding-top:18px;margin-top:38px; }
+.about-hero { display:grid;grid-template-columns:1.3fr .7fr;align-items:center;gap:24px;padding:clamp(28px,5vw,55px);min-height:330px; }
+.about-hero h2 { color:#f0fff5;font-size:clamp(28px,4vw,44px);line-height:1.2;margin:12px 0; }
+.about-hero h2 em { color:#71e9ad;font-style:normal; } .about-hero p { color:#c0ddcb;max-width:650px;line-height:1.8; }
+.about-orbit { position:relative;width:230px;height:230px;margin:auto;display:grid;place-items:center;border:1px solid rgba(0,245,155,.25);border-radius:50%;box-shadow:0 0 60px rgba(0,245,155,.1),inset 0 0 40px rgba(0,245,155,.08); }
+.orbit-ring { position:absolute;inset:25px;border:1px dashed rgba(116,240,179,.55);border-radius:50%;animation:orbitSpin 24s linear infinite; }
+.orbit-core { display:grid;place-items:center;width:100px;height:100px;border-radius:30px;background:rgba(0,245,155,.13);font-size:48px;box-shadow:0 0 35px rgba(0,245,155,.18); }
+.about-orbit span { position:absolute;color:#83edb5;font-size:10px;letter-spacing:2px; } .about-orbit span:nth-of-type(1){top:5px;left:45%;}.about-orbit span:nth-of-type(2){right:-8px;top:48%;}.about-orbit span:nth-of-type(3){left:0;top:55%;}
+@keyframes orbitSpin { to { transform:rotate(360deg); } }
+.about-grid,.about-tech-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px; } .about-tech-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.about-card { position:relative;min-height:170px; } .about-number { color:var(--pc-accent);font-size:12px;letter-spacing:2px; } .about-card h3,.about-tech-grid h3 { margin:14px 0 7px; }
+.about-tech-grid article>span { font-size:28px;color:var(--pc-accent); }
+.about-process { display:flex;align-items:center;justify-content:space-around;gap:14px;flex-wrap:wrap;padding:25px; } .about-process div { display:grid;gap:6px;text-align:center; } .about-process div span { color:var(--pc-accent);font-size:12px; } .about-process small,.muted-note { color:var(--pc-muted); } .about-process>b { color:var(--pc-accent); }
+.follow-panel { display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap; } .follow-panel>div { display:flex;align-items:center;gap:14px; } .instagram-mark { display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#6c4bd8,#d84b87,#f2a14a);color:white;font-size:32px; }
+@media(max-width:1050px){.about-tech-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:800px){.about-hero{grid-template-columns:1fr}.about-orbit{width:180px;height:180px}.about-grid{grid-template-columns:1fr}.main{padding:22px 16px}.topbar,.page-header{align-items:flex-start;flex-wrap:wrap}}
+@media(max-width:560px){.about-tech-grid{grid-template-columns:1fr 1fr}.about-process{justify-content:flex-start}.about-process>b{display:none}.quick-theme-toggle{font-size:11px;padding:9px 10px}}
+html[data-theme="light"] .sidebar { background:linear-gradient(180deg,#0b2b1d,#103a28); }
+html[data-theme="light"] .live-status-bar { background:var(--pc-surface);color:var(--pc-text);border:1px solid var(--pc-border); }
+html[data-theme="light"] .live-status-item span,html[data-theme="light"] .live-status-heading strong { color:var(--pc-text); }
+
+/* FIX WEATHER WIDGET - LIGHT MODE */
+html[data-theme="light"] .weather-widget {
+    background: #f1f8f3 !important;
+    color: #244b32 !important;
+}
+
+html[data-theme="light"] .weather-widget * {
+    color: #244b32 !important;
+    -webkit-text-fill-color: #244b32 !important;
+}
+
+html[data-theme="light"] .weather-widget select,
+html[data-theme="light"] .weather-widget select option {
+    background: #ffffff !important;
+    color: #244b32 !important;
+    -webkit-text-fill-color: #244b32 !important;
+    border: 1px solid #b8d5c3 !important;
+}
+/* LIGHT MODE - WEATHER BORDER CONTRAST */
+html[data-theme="light"] .weather-widget {
+    border: 2px solid #9bbfa8 !important;
+    box-shadow: 0 5px 18px rgba(35, 90, 55, 0.14) !important;
+}
+
+html[data-theme="light"] #weatherProvince,
+html[data-theme="light"] #weatherDistrict {
+    background: #ffffff !important;
+    border: 1.5px solid #8eb69c !important;
+    color: #244b32 !important;
+    box-shadow: 0 2px 5px rgba(35, 90, 55, 0.08);
+}
+/* LIGHT MODE WEATHER STATUS AND DETAILS */
+html:not([data-theme="dark"]) .weather-widget .weather-details > div {
+    background: #dcefe2 !important;
+    border: 1px solid #9bbfa8 !important;
+    box-shadow: 0 3px 8px rgba(35, 90, 55, 0.10);
+}
+
+html:not([data-theme="dark"]) .weather-widget .weather-details span,
+html:not([data-theme="dark"]) .weather-widget .weather-details strong,
+html:not([data-theme="dark"]) .weather-widget #weatherCity,
+html:not([data-theme="dark"]) .weather-widget #weatherDescription {
+    color: #244b32 !important;
+    -webkit-text-fill-color: #244b32 !important;
+}
