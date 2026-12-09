@@ -6,6 +6,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PlantCare AI | Smart Plant Monitoring</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+  body {
+    visibility: hidden;
+  }
+</style>
 </head>
 <body>
 
@@ -223,7 +228,20 @@
       PlantCare AI © 2026 | Smart Plant Monitoring System
     </footer>
   </main>
-
+  
   <script src="script.js"></script>
+
+  <script type="module">
+    import { supabase } from "./supabase-config.js";
+
+    const { data, error } = await supabase.auth.getSession();
+
+    if (error || !data.session) {
+      window.location.replace("login.html");
+    } else {
+      document.body.style.visibility = "visible";
+    }
+  </script>
 </body>
 </html>
+

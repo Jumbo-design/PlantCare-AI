@@ -336,10 +336,6 @@
     </div>
   </main>
 
-  <!-- เก็บ script เดิมไว้ด้านล่าง -->
-</body>
-</html>
-
   <script type="module">
     import { supabase } from "./supabase-config.js";
 
@@ -365,8 +361,9 @@
         return;
       }
 
-      message.textContent = "เข้าสู่ระบบสำเร็จ!";
-      // ยังไม่เปลี่ยนหน้า จนกว่าจะสร้างหน้า Dashboard สมาชิก
+           message.textContent = "เข้าสู่ระบบสำเร็จ! กำลังเข้าสู่เว็บไซต์...";
+           
+      window.location.replace("index.html");
     });
   </script>
 
